@@ -31,12 +31,29 @@ function validatePassword() {
   return true;
 }
 
+// Function to Validate Confirm
+function validateConfirm() {
+  let pass = passInput.value;
+  let confirm = confirmInput.value;
+  if (confirm === "") {
+    showError(confirmError, "Please confirm your password.");
+    return false;
+  }
+  if (confirm !== pass) {
+    showError(confirmError, "Passwords do not match.");
+    return false;
+  }
+  clearError(confirmError);
+  return true;
+}
+
 // Function to Validate Form
 function validateForm() {
   let okName = validateName();
   let okEmail = validateEmail();
   let okPass = validatePassword();
-  return okName && okEmail && okPass;
+  let okConfirm = validateConfirm();
+  return okName && okEmail && okPass && okConfirm;
 }
 
 // Function to Validate Email
