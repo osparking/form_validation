@@ -10,6 +10,11 @@ const passError = document.getElementById("passwordError");
 const confirmError = document.getElementById("confirmError");
 const result = document.getElementById("result");
 
+nameInput.addEventListener("input", validateName);
+emailInput.addEventListener("input", validateEmail);
+passInput.addEventListener("input", validatePassword);
+confirmInput.addEventListener("input", validateConfirm);
+
 // Function to Display Error
 function showError(el, message) {
   el.innerHTML = message;
