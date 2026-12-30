@@ -20,10 +20,34 @@ function clearError(el) {
   el.innerHTML = "";
 }
 
+// Function to Validate Password
+function validatePassword() {
+  let value = passInput.value;
+  if (value.length < 8) {
+    showError(passError, "Password must be at least 8 characters.");
+    return false;
+  }
+  clearError(passError);
+  return true;
+}
+
 // Function to Validate Form
 function validateForm() {
   let okName = validateName();
-  return okName;
+  let okEmail = validateEmail();
+  let okPass = validatePassword();
+  return okName && okEmail && okPass;
+}
+
+// Function to Validate Email
+function validateEmail() {
+  let value = emailInput.value.trim();
+  if (!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
+    showError(emailError, "Enter a valid email address.");
+    return false;
+  }
+  clearError(emailError);
+  return true;
 }
 
 // Function to Validate Name
