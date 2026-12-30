@@ -6,6 +6,7 @@ const emailInput = document.getElementById("email");
 const emailStatus = document.getElementById("emailStatus");
 const passInput = document.getElementById("password");
 const passStatus = document.getElementById("passwordStatus");
+const passwordStrength = document.getElementById("passwordStrength");
 const confirmInput = document.getElementById("confirm");
 const confirmStatus = document.getElementById("confirmStatus");
 const nameError = document.getElementById("nameError");
@@ -44,6 +45,13 @@ function validatePassword() {
   }
   clearError(passError);
   passStatus.classList.add("visible");
+  if (value.length === 9) {
+    passwordStrength.textContent = "보통";
+    passwordStrength.style.color = "orange";
+  } else if (value.length >= 10) {
+    passwordStrength.textContent = "강함";
+    passwordStrength.style.color = "green";
+  }
   return true;
 }
 
