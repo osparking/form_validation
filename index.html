@@ -13,27 +13,30 @@
 
     <div class="field">
       <label>성명:</label><br>
-      <input id="name" type="text" placeholder="성명 입력" value="홍길동">
+      <input id="name" type="text" placeholder="성명 입력">
+      <span id="nameStatus" class="status">바름</span>
       <p id="nameError" class="error"></p>
     </div>
     <div class="field">
       <label>Email:</label><br>
-      <input id="email" type="text" placeholder="name@example.com" 
-        value="hong@example.com">
+      <input id="email" type="text" placeholder="name@example.com">
+      <span id="emailStatus" class="status">바름</span>
       <p id="emailError" class="error"></p>
     </div>
 
     <div class="field">
       <label>Password:</label><br>
-      <input id="password" type="password" value="abcdefgh"
-        placeholder="Min 8 characters">
+      <input id="password" type="password"
+        placeholder="Min 8 characters">        
+      <span id="passwordStatus" class="status">바름</span>
       <p id="passwordError" class="error"></p>
     </div>
 
     <div class="field">
       <label>Confirm Password:</label><br>
-      <input id="confirm" type="password" value="abcdefgh"
+      <input id="confirm" type="password"
         placeholder="Repeat password">
+      <span id="confirmStatus" class="status">바름</span>
       <p id="confirmError" class="error"></p>
     </div>
 

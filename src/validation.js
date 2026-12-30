@@ -1,9 +1,13 @@
 // Create an Object for each Field
 const form = document.getElementById("signupForm");
 const nameInput = document.getElementById("name");
+const nameStatus = document.getElementById("nameStatus");
 const emailInput = document.getElementById("email");
+const emailStatus = document.getElementById("emailStatus");
 const passInput = document.getElementById("password");
+const passStatus = document.getElementById("passwordStatus");
 const confirmInput = document.getElementById("confirm");
+const confirmStatus = document.getElementById("confirmStatus");
 const nameError = document.getElementById("nameError");
 const emailError = document.getElementById("emailError");
 const passError = document.getElementById("passwordError");
@@ -30,13 +34,16 @@ function validatePassword() {
   let value = passInput.value;
   if (value.length < 8) {
     showError(passError, "Password must be at least 8 characters.");
+    passStatus.classList.remove("visible");
     return false;
   }
   if (!(/[0-9]/.test(value))) {
     showError(passError, "비밀번호는 숫자를 포함해야 합니다.");
+    passStatus.classList.remove("visible");
     return false;
   }
   clearError(passError);
+  passStatus.classList.add("visible");
   return true;
 }
 
@@ -46,13 +53,16 @@ function validateConfirm() {
   let confirm = confirmInput.value;
   if (confirm === "") {
     showError(confirmError, "Please confirm your password.");
+    confirmStatus.classList.remove("visible");
     return false;
   }
   if (confirm !== pass) {
     showError(confirmError, "Passwords do not match.");
+    confirmStatus.classList.remove("visible");
     return false;
   }
   clearError(confirmError);
+  confirmStatus.classList.add("visible");
   return true;
 }
 
@@ -70,9 +80,11 @@ function validateEmail() {
   let value = emailInput.value.trim();
   if (!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
     showError(emailError, "Enter a valid email address.");
+    emailStatus.classList.remove("visible");
     return false;
   }
   clearError(emailError);
+  emailStatus.classList.add("visible");
   return true;
 }
 
@@ -81,9 +93,11 @@ function validateName() {
   let value = nameInput.value.trim();
   if (value.length < 2) {
     showError(nameError, "이름은 최소 2자 이상이어야 합니다.");
+    nameStatus.classList.remove("visible");
     return false;
   }
   clearError(nameError);
+  nameStatus.classList.add("visible");
   return true;
 }
 
@@ -103,3 +117,5 @@ form.addEventListener("submit", function (event) {
     result.className = "error";
   }
 });
+
+// validateForm();

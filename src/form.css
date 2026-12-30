@@ -7,10 +7,18 @@ input {
   color: red;
   margin: 0;
 }
-.ok {
+.ok, .status {
   color: green;
   margin: 0;
 }
 .field {
   margin-bottom: 12px;
+}
+
+.status {
+  display: none;
+}
+
+.status.visible {
+  display: inline;
 }
