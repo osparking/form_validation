@@ -14,11 +14,20 @@ const emailError = document.getElementById("emailError");
 const passError = document.getElementById("passwordError");
 const confirmError = document.getElementById("confirmError");
 const result = document.getElementById("result");
+const submitBtn = document.getElementById("submitBtn");
+let isNameValid = false;
+let isEmailValid = false;
+let isPasswordValid = false;
+let isConfirmValid = false;
 
 nameInput.addEventListener("input", validateName);
 emailInput.addEventListener("input", validateEmail);
 passInput.addEventListener("input", validatePassword);
 confirmInput.addEventListener("input", validateConfirm);
+
+form.addEventListener("input", () => {
+  submitBtn.disabled = !isFormValid();
+});
 
 // Function to Display Error
 function showError(el, message) {
@@ -36,11 +45,13 @@ function validatePassword() {
   if (value.length < 8) {
     showError(passError, "Password must be at least 8 characters.");
     passStatus.classList.remove("visible");
+    isPasswordValid = false;
     return false;
   }
   if (!(/[0-9]/.test(value))) {
     showError(passError, "비밀번호는 숫자를 포함해야 합니다.");
     passStatus.classList.remove("visible");
+    isPasswordValid = false;
     return false;
   }
   clearError(passError);
@@ -52,6 +63,7 @@ function validatePassword() {
     passwordStrength.textContent = "강함";
     passwordStrength.style.color = "green";
   }
+  isPasswordValid = true;
   return true;
 }
 
@@ -62,20 +74,23 @@ function validateConfirm() {
   if (confirm === "") {
     showError(confirmError, "Please confirm your password.");
     confirmStatus.classList.remove("visible");
+    isConfirmValid = false;
     return false;
   }
   if (confirm !== pass) {
     showError(confirmError, "Passwords do not match.");
     confirmStatus.classList.remove("visible");
+    isConfirmValid = false;
     return false;
   }
   clearError(confirmError);
   confirmStatus.classList.add("visible");
+  isConfirmValid = true;
   return true;
 }
 
 // Function to Validate Form
-function validateForm() {
+export function validateForm() {
   let okName = validateName();
   let okEmail = validateEmail();
   let okPass = validatePassword();
@@ -89,10 +104,12 @@ function validateEmail() {
   if (!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
     showError(emailError, "Enter a valid email address.");
     emailStatus.classList.remove("visible");
+    isEmailValid = false;
     return false;
   }
   clearError(emailError);
   emailStatus.classList.add("visible");
+  isEmailValid = true;
   return true;
 }
 
@@ -102,10 +119,12 @@ function validateName() {
   if (value.length < 2) {
     showError(nameError, "이름은 최소 2자 이상이어야 합니다.");
     nameStatus.classList.remove("visible");
+    isNameValid = false;
     return false;
   }
   clearError(nameError);
   nameStatus.classList.add("visible");
+  isNameValid = true;
   return true;
 }
 
@@ -126,4 +145,8 @@ form.addEventListener("submit", function (event) {
   }
 });
 
-// validateForm();
+export function isFormValid() {
+  return isNameValid && isEmailValid && isPasswordValid && isConfirmValid;
+}
+
+submitBtn.disabled = !isFormValid();
