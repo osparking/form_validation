@@ -62,6 +62,9 @@ function validatePassword() {
   } else if (value.length >= 10) {
     passwordStrength.textContent = "강함";
     passwordStrength.style.color = "green";
+  } else {
+    passwordStrength.textContent = "약함";
+    passwordStrength.style.color = "red";
   }
   isPasswordValid = true;
   return true;
