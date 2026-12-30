@@ -16,7 +16,29 @@
       <input id="name" type="text" placeholder="성명 입력">
       <p id="nameError" class="error"></p>
     </div>
+    <div class="field">
+      <label>Email:</label><br>
+      <input id="email" type="text" placeholder="name@example.com">
+      <p id="emailError" class="error"></p>
+    </div>
 
+    <div class="field">
+      <label>Password:</label><br>
+      <input id="password" type="password" placeholder="Min 8 characters">
+      <p id="passwordError" class="error"></p>
+    </div>
+
+    <div class="field">
+      <label>Confirm Password:</label><br>
+      <input id="confirm" type="password" placeholder="Repeat password">
+      <p id="confirmError" class="error"></p>
+    </div>
+
+    <p><button type="submit">Sign Up</button></p>
+
+  </form>
+
+  <p id="result"></p>
   </form>
   <script type="module" src="src/validation.js"></script>
 </body>
