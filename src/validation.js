@@ -27,6 +27,10 @@ function validatePassword() {
     showError(passError, "Password must be at least 8 characters.");
     return false;
   }
+  if (!(/[0-9]/.test(value))) {
+    showError(passError, "비밀번호는 숫자를 포함해야 합니다.");
+    return false;
+  }
   clearError(passError);
   return true;
 }
