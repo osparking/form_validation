@@ -22,7 +22,19 @@ function clearError(el) {
 
 // Function to Validate Form
 function validateForm() {
-  return false;
+  let okName = validateName();
+  return okName;
+}
+
+// Function to Validate Name
+function validateName() {
+  let value = nameInput.value.trim();
+  if (value.length < 2) {
+    showError(nameError, "이름은 최소 2자 이상이어야 합니다.");
+    return false;
+  }
+  clearError(nameError);
+  return true;
 }
 
 // Prevent Default Reloading
